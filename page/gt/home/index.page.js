@@ -1,4 +1,4 @@
-import {createWidget, widget, align}  from "@zos/ui";
+import {createWidget, widget, align, prop}  from "@zos/ui";
 import { log as Logger } from "@zos/utils";
 import { TEXT_STYLE } from "zosLoader:./index.page.[pf].layout.js";
 
@@ -18,30 +18,39 @@ Page({
     logger.debug("page onInit invoked");
   },
   build() {
-    createWidget(widget.TEXT, {
-      x: 0,
-      y: 150,
-      w:390,
-      h: 80,
-      text: totalMinutes + "min",
-      text_size: 42,
-      color: 0xff923e,
-      align_h : align.CENTER_H,
-      align_v: align.CENTER_V,
-    }),
-    createWidget(widget.BUTTON, {
-      x:65,
-      y:324,
-      w:260,
-      h:76,
-      radius:38,
-      normal_color:0xff923e,
-      press_color:0xe47820,
-      text: "Details",
-      text_size: 28,
+    let showDetails = false
+
+    const title = createWidget(widget.TEXT, {
+      x: 70,
+      y:80,
+      w:300,
+      h:80,
+      text: "TODAY'S RUN",
+      color:0xffffff, 
+      text_size: 36
+    })
+
+    const button = createWidget(widget.BUTTON, {
+      x: 95,
+      y:200,
+      w:200,
+      h:80,
+      text: 'Details',
+      normal_color: 0xff923e,
+      press_color: 0xe47820,
 
       click_func: () => {
-        console.log("Details clicked")
+        showDetails = !showDetails
+
+        title.setProperty(
+          prop.TEXT,
+          showDetails ? '4 rounds' : "TODAY'S RUN",
+        )
+
+        button.setProperty(
+          prop.TEXT,
+          showDetails ? 'Back' : 'Details'
+        )
       }
     })
   },
